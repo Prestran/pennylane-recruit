@@ -1,11 +1,13 @@
-module Recipe
+module Recipes
   class Searcher
+    attr_accessor :ingredients
+
     def initialize(ingredients)
       @ingredients = ingredients
     end
 
     def call
-      true
+      Recipe.all
     end
   end
 end

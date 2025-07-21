@@ -1,4 +1,4 @@
 Rails.application.routes.draw do
-  root to: "search#index"
-  resources :search, only: [:index]
+  root to: "recipes#index"
+  resources :recipes, only: [:index]
 end

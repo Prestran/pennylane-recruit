@@ -5,7 +5,7 @@ class RecipesController < ApplicationController
   private
 
   def recipes
-    @recipes ||= Recipe::Searcher.new(ingredients).call
+    @recipes ||= Recipes::Searcher.new(ingredients).call
   end
 
   def ingredients
