@@ -1,13 +1,13 @@
 <main class="container">
   <div class="header">
-    <h1>Recipes</h1>
-    <%= render @recipes %>
+    <h1>Search recipe</h1>
   </div>
 
+  <p class="instructions">Enter ingredients divided by comma:</p>
   <%= form_for :q, url: recipes_path, method: :get, html: { class: "form" } do |f| %>
     <%= f.text_field :ingredients, value: @ingredients, input_html: { autofocus: true } %>
-
-    <%= link_to "Cancel", recipes_path, class: "btn btn--light" %>
     <%= f.submit class: "btn btn--secondary" %>
   <% end %>
+
+  <%= render @recipes %>
 </main>
