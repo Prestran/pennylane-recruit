@@ -1,13 +1,19 @@
 module Recipes
   class Searcher
-    attr_accessor :ingredients
+    attr_accessor :ingredients, :params
 
-    def initialize(ingredients)
-      @ingredients = ingredients
+    def initialize(params)
+      @params = params
     end
 
     def call
-      Recipe.all
+      Recipe.page(params[:page])
+    end
+
+
+    private
+    def ingredients
+      @ingredients ||= params.dig(:q, :ingredients)
     end
   end
 end
