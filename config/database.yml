@@ -1,0 +1,36 @@
+
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: <%= ENV.fetch("PENNYLANE_RECRUIT_DATABASE_USERNAME", "postgres") %>
+  password: <%= ENV.fetch("PENNYLANE_RECRUIT_DATABASE_PASSWORD", "postgres") %>
+  port: <%= ENV.fetch("PENNYLANE_RECRUIT_DATABASE_PORT", "5432") %>
+  host: <%= ENV.fetch("PENNYLANE_RECRUIT_DATABASE_HOST", "127.0.0.1") %>
+
+
+development:
+  <<: *default
+
+test:
+  <<: *default
+  database: pennylane_recruit_test
+
+production:
+  primary: &primary_production
+    <<: *default
+    database: pennylane_recruit_production
+    username: pennylane_recruit
+    password: <%= ENV["PENNYLANE_RECRUIT_DATABASE_PASSWORD"] %>
+  cache:
+    <<: *primary_production
+    database: pennylane_recruit_production_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *primary_production
+    database: pennylane_recruit_production_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *primary_production
+    database: pennylane_recruit_production_cable
+    migrations_paths: db/cable_migrate

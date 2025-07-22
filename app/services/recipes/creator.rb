@@ -3,7 +3,7 @@ module Recipes
     FILE_PATH = "spec/fixtures/recipes-en.json"
 
     attr_accessor :file_path
-    def initialize(file_path)
+    def initialize(file_path: nil)
       @file_path = file_path || FILE_PATH
     end
 

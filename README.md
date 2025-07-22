@@ -1,24 +1,22 @@
 # README
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+### Application that allows user to search a database of over 10000 recipes by providing a list of ingredients.
 
-Things you may want to cover:
+### 
 
-* Ruby version
+## SETUP
+1. Set ENV variables for database:
 
-* System dependencies
+`INGREDIENTS_APP_DATABASE_USERNAME`
+`INGREDIENTS_APP_DATABASE_PASSWORD`
+`INGREDIENTS_APP_DATABASE_PORT`
+`INGREDIENTS_APP_DATABASE_HOST`
 
-* Configuration
+by writing for example `export PENNYLANE_RECRUIT_DATABASE_PORT="5433" ` or by editing .bashrc.
 
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+2. Provide records for database by executing `rails console`
+    - `Recipes::Populator.new.call`
+Or run rake task
+    - `rake recipes:create_recipes`
+3. Run `bin/setup`
+4. App is available on the `localhost:3000` address
