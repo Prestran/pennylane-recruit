@@ -1,0 +1,42 @@
+<div class="recipe">
+  <div class="recipe__text">
+    <div class="recipe__title">
+      <%= recipe.title %>
+    </div>
+
+    <div class="recipe__subtitle">
+      by:
+      <span class="recipe__author"><%= recipe.author %> </span>
+    </div>
+
+    <div class="recipe__subtitle">
+        Rating:
+        <%= recipe.ratings %>
+        Cook time:
+        <%= recipe.cook_time %>
+        Prep time:
+        <%= recipe.prep_time %>
+    </div>
+
+    <div class="recipe__subtitle">
+      Cuisine:
+      <%= recipe.cuisine.presence || "N/A" %>
+      Category:
+      <%= recipe.category.presence || "N/A" %>
+    </div>
+
+    <div class="recipe__ingredients-container">
+      <div class="recipe__title">
+        Ingredients:
+      </div>
+      <ul class="recipe__ingredients-list">
+        <% recipe.ingredients.each do |ingredient| %>
+          <li class="recipe__ingredients-list-item">
+            <%= ingredient %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+  <img src=<%= recipe.image %> class="recipe__image" />
+</div>

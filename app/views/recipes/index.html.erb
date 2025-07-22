@@ -9,5 +9,7 @@
     <%= f.submit class: "btn btn--secondary" %>
   <% end %>
 
-  <%= render @recipes %>
+  <div class="recipes">
+    <%= render @recipes.first(10) %>
+  </div>
 </main>
