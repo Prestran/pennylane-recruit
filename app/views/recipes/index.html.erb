@@ -10,7 +10,11 @@
   <% end %>
 
   <div class="recipes">
-    <%= render @recipes.first(10) %>
+    <% if @recipes.blank? %>
+      <%= render "empty_state" %>
+    <% else %>
+      <%= render @recipes %>
+    <% end %>
   </div>
 
   <div class="paginate">
