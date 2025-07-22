@@ -12,4 +12,8 @@
   <div class="recipes">
     <%= render @recipes.first(10) %>
   </div>
+
+  <div class="paginate">
+    <%= paginate @recipes %>
+  </div>
 </main>
