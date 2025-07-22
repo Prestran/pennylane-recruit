@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe Recipes::Searcher do
   let(:recipe_one) { Recipe.create(title: "The one", ingredients: %w[salt flour]) }
-  let(:ingredients) { "salt, flour" }
+  let(:params) { { ingredients: "salt, flour" } }
 
 
   before do
@@ -13,7 +13,7 @@ RSpec.describe Recipes::Searcher do
 
   describe "#call" do
     it "returns correct recipe" do
-      expect(described_class.new(ingredients).call).to eq recipe_one
+      expect(described_class.new(params).call).to eq recipe_one
     end
 
     it "returns correct number of recipes found" do
